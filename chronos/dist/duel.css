@@ -1,0 +1,68 @@
+/* Duel controls only exist inside the test. */
+body[data-page=test]:has(.duelScene):after{
+ background:linear-gradient(90deg,#050819f5,transparent 62%),linear-gradient(#04091ce3,transparent 23%,transparent 77%,#030619dc)
+}
+body[data-page=test] .duelScene{height:clamp(486px,calc(100svh - 156px),890px);gap:0}
+.duelScene .stage{position:relative;cursor:default;touch-action:pan-y}
+.duelScene .hud,.duelScene .pad{width:100%;max-width:640px;justify-self:center}
+body[data-page=test] .duelScene .hud{
+ padding:12px 18px;gap:16px;background:linear-gradient(140deg,#1b2843ef,#0b1125de);
+ border:1px solid #c1ddff36;box-shadow:var(--rim);border-radius:22px;text-shadow:none
+}
+.duelScene .hud b{font-size:16px;color:#bbf6ff}
+.duelScene .hud>div:last-child b{color:#ffe0ae}
+.duelScene .hud small{font-variant-numeric:tabular-nums;color:#f3dbab}
+.duelScene .hud em{font:italic bold 19px Georgia;color:#f0d49d}
+.duelDots{display:flex;gap:5px;margin-top:7px}
+.duelDots i{height:5px;background:#829cc947;border-radius:20px;flex:1}
+.duelDots .lit{background:#65e7ff;box-shadow:0 0 9px #00d5ff91}
+.duelScene .hp{height:5px;border-radius:10px}
+.duelScene .pad{background:linear-gradient(130deg,#182541ec,#111529e8);border-color:#e7d3ff36;padding:13px 20px;border-radius:26px}
+.duelToggle,.duelSwap{
+ position:absolute;top:84px;right:2%;z-index:2;border-radius:30px;
+ border:1px solid #ffe7ad52;background:#090b1dcc;color:#ffe3b2;padding:6px 13px;font-size:13px
+}
+.duelSwap{left:2%;right:auto;color:#c3efff;border-color:#aeefff57}
+.duelLoad{position:absolute;top:24%;left:50%;transform:translateX(-50%);font-size:13px;color:#f3e6ce;text-shadow:0 2px 5px black;white-space:nowrap;pointer-events:none}
+.duelPrompt,.bonus{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.duelPrompt{font-size:14px;color:#d2dfef}
+.duelPrompt span:last-child{color:var(--gold)}
+.runes{display:flex;gap:12px;margin-top:9px}
+.runes button{
+ --h:185;position:relative;flex:1;min-height:46px;border-radius:15px;
+ background:radial-gradient(ellipse at 50% 0%,hsl(var(--h) 90% 62%/.3),transparent 76%),#070f23;
+ border:1px solid hsl(var(--h) 66% 65%/.48);font:600 22px Georgia;
+ color:hsl(var(--h) 96% 84%);box-shadow:inset 0 1px #fff2
+}
+.runes button:nth-child(2){--h:264}
+.runes button:nth-child(3){--h:36}
+.runes button:nth-child(4){--h:155}
+.runes button.marked{border-color:currentColor;transform:translateY(-2px);box-shadow:0 0 18px hsl(var(--h) 80% 55%/.35),inset 0 0 20px hsl(var(--h) 90% 65%/.24)}
+.bonus,.charged{margin-top:9px;min-height:34px}
+.bonus .track{flex:1;height:8px;margin:0;background:#8196c348}
+.bonus .track i{border-radius:10px}
+.duelCatch{font-size:14px;padding:5px 12px;border-radius:22px;color:#ffe4a0;background:#ffcf6714;border:1px solid #ffdf9575}
+.charged,.duelOutcome.win{color:#8effd1}
+.duelOutcome{font-size:20px;font-weight:600}
+.duelOutcome.loss{color:#ffb5a3}
+.duelOutcome small{color:#dee6ff;font-weight:400}
+@media(max-width:980px){
+ .duelScene .hud small{display:inline;float:none;font-size:12px}
+ .duelToggle,.duelSwap{top:99px}
+}
+@media(max-width:760px){
+ body[data-page=test]:has(.duelScene):after{background:linear-gradient(#060b1bcb,transparent 23%,transparent 40%,#030819ed 69%)}
+ body[data-page=test] .duelScene{height:clamp(390px,55svh,485px);min-height:0}
+ body[data-page=test] .duelScene .hud{gap:9px;padding:8px 12px}
+ .duelScene .hud b{font-size:13px}
+ .duelScene .hud small{display:block;line-height:1.08}
+ .duelScene .pad{padding:9px 12px;border-radius:18px}
+ .duelPrompt,.duelCatch,.charged{font-size:12px}
+ .runes{gap:7px;margin-top:6px}
+ .runes button{min-height:38px;font-size:19px}
+ .duelToggle,.duelSwap{top:70px;font-size:11px;padding:4px 9px}
+ .bonus,.charged{margin-top:5px;min-height:30px}
+}
+.duelSwap{font-family:inherit;cursor:pointer;color-scheme:dark}.duelSwap option{background:#10192e;color:#f0f7ff}
+
+.duelPlace{top:126px}

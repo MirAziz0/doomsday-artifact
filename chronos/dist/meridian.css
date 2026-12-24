@@ -1,0 +1,225 @@
+﻿@font-face{font-family:Meridian;src:url('art/meridian.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+:root{--steel:#b4d8c9;--trim:#ceae72;--foil:linear-gradient(179deg,#fffbdd,#f3d69e 44%,#cba669 65%,#f6dfad);--glass:radial-gradient(ellipse at 18% 0%,#baffea19,transparent 58%),linear-gradient(160deg,#183631dc,#061612ed);
+ --rim:inset 0 1px 0 #e1fff52e,inset 0 -1px 0 #0006,0 12px 32px #0004;
+ --curve:clamp(20px,2vw,32px)}
+.brand,.intro h1,.subtitle,.keyTitle h2,.intro h2.ending{font-family:Meridian,Georgia,serif;font-weight:400;font-synthesis:none}
+.brand{font-size:22px;letter-spacing:.095em}
+.brand>svg{filter:drop-shadow(0 0 9px #f8dfa02e);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.brand:hover>svg{transform:rotate(60deg)}
+.intro h1{font-size:min(6.69vw,123px);line-height:1.03;letter-spacing:-.043em;white-space:nowrap;margin:22px 0 10px;filter:drop-shadow(0 1px 0 #8b7949) drop-shadow(0 8px 10px #000);background-image:linear-gradient(174deg,#faf6d6 13%,#b4c9b9 25%,#fffde3 34%,#fff9db 42%,#9eae9e 54%,#dac69b 68%,#fff9d4 88%);background-clip:text}
+.intro .subtitle{color:#ebcf91;text-shadow:0 0 15px #ffa84935;font-size:clamp(16px,1.36vw,25px);letter-spacing:.435em}
+.insignia{width:19px;height:19px;flex:none}
+nav button,.keyAction,.keyTitle .issue{display:inline-flex;gap:8px;align-items:center}
+nav button{position:relative;white-space:nowrap}
+nav button .insignia{opacity:.82;transition:transform .3s}
+nav button:hover .insignia{transform:translateY(-2px)}
+nav,header .modes button,body[data-page=home] .choose{
+ background:var(--glass);border:1px solid #b9ebda38;box-shadow:var(--rim);
+ backdrop-filter:blur(16px) saturate(135%);border-radius:100px
+}
+header nav{gap:2px;padding:4px}
+header nav button{padding:9px clamp(10px,1.25vw,22px);border:0;border-radius:100px;justify-content:center}
+header nav button:hover{background:#91ffdf0e}
+header nav .active{
+ color:#ffe5b5;background:linear-gradient(#f7da982e,#c1975114);
+ box-shadow:inset 0 1px #fff4ce54,inset 0 0 0 1px #fbd28a40,0 3px 12px #0003
+}
+@media(max-width:1050px){header nav button{padding:8px;font-size:14px;gap:4px}}
+@media(max-width:760px){header nav{margin:5px auto}header nav button{flex:auto;padding:7px 2px;font-size:clamp(12px,3.5vw,14px)}}
+header .modes button:hover{color:var(--gold);border-color:var(--gold)}
+/* Rounded metal rim with a moving reflection on hover. */
+body :is(.primary,.line){
+ position:relative;isolation:isolate;border:0;border-radius:100px;overflow:hidden;
+ min-height:44px;line-height:1.3;padding:14px 24px;letter-spacing:.012em;
+ background:linear-gradient(135deg,#fff6cd,#b18c4c 39%,#fff0c6 68%,#ae8648);color:#101d19;
+ font-size:16px;font-weight:700;transition:transform .22s,filter .22s
+}
+body :is(.primary,.line):before,body :is(.primary,.line):after{position:absolute;inset:1px;content:'';border-radius:inherit;z-index:-1;pointer-events:none}
+body .primary,.intro .primary{box-shadow:0 6px 24px #e9b34d2b,0 2px 6px #0008}
+body .primary:before{
+ background:radial-gradient(ellipse at 35% -12%,#fffff9ce,transparent 54%),linear-gradient(175deg,#fff0bf,#efcc88 49%,#ddb46e 52%,#f5d694);
+ box-shadow:inset 0 2px 2px #fff9, inset 0 -3px 5px #75441245
+}
+body .line{background:linear-gradient(125deg,#aac7bbbd,#416459,#d8dcbe80);color:#f3ebd9;font-weight:550}
+body .line:before{background:linear-gradient(#ffffff16,transparent 52%),#0b231e;box-shadow:inset 0 1px #e2fff52b}
+body :is(.primary,.line):after{background:linear-gradient(115deg,transparent 34%,#fff8 48%,#fff3 57%,transparent 65%);transform:translateX(-130%);transition:transform .52s}
+body :is(.primary,.line):hover:after{transform:translateX(130%)}
+body :is(.primary,.line):hover{transform:translateY(-2px);filter:brightness(1.08)}
+body :is(.primary,.line):active{transform:translateY(1px);filter:brightness(.93)}
+body :is(.primary,.line):focus-visible{outline:3px solid #53e7d2;outline-offset:-5px}
+.exam .answer{border-radius:18px;background:linear-gradient(100deg,#081412cf,#0c201d);border-color:#9bbaae40}
+.exam .answer b{border-radius:50%;background:#1d3834;color:var(--gold)}
+.exam .answer:hover b,.exam .answer.target b{background:var(--foil);color:#16231e}
+.exam .answer:hover,.exam .answer.target{background:linear-gradient(105deg,#224b40,#142c27);border-color:#94debd}
+.exam .progress,.book .progress{background:#061815}
+.exam .progress div,.book .progress div{background:linear-gradient(90deg,#2f9d82,#85e4c1,#ffefc0)}
+/* Cinemascope stills have a dark text-safe edge and hand-positioned subjects. */
+.keyArt{position:relative;isolation:isolate;min-height:clamp(160px,20vh,225px);display:flex;align-items:center;padding:24px 3.8%;margin:0 0 22px;overflow:hidden;border-radius:var(--curve);background:#040d0e;box-shadow:0 1px 0 #e6cd943d,0 -1px 0 #a6efcf29;--artwidth:73%;--position:50% 41%}
+.keyArt>img{position:absolute;inset:0 0 0 auto;width:var(--artwidth);height:100%;object-fit:cover;object-position:var(--position);z-index:-4}
+.keyArt:before,.keyArt:after{content:"";position:absolute;inset:0;z-index:-3;pointer-events:none}
+.keyArt:before{background:linear-gradient(90deg,#051210 2%,#061411 27%,#061411f0 31%,#061411a8 44%,#06141110 69%,#050c1015),linear-gradient(0deg,#010908ad,transparent 32%,transparent 85%,#03130c45)}
+.keyArt:after{border-radius:inherit;box-shadow:inset 0 1px #fff3;background:radial-gradient(ellipse at 0% 0%,#2f957b32,transparent 55%);border:1px solid #c4d9b31a}
+.keyTitle{max-width:59%;position:relative;z-index:1}
+.keyTitle h2,.read .keyTitle h2{color:#f2deb7;font:400 clamp(28px,2.6vw,45px)/1.16 Meridian,Georgia,serif;letter-spacing:-.027em;margin:14px 0 0;text-transform:uppercase;text-shadow:0 2px 14px #030706,0 1px #604711;text-wrap:balance}
+.keyTitle .issue{font-size:12px;letter-spacing:2.5px;color:#c1eedf;line-height:1.3}
+.keyTitle .issue:before{content:'';width:25px;height:1px;background:linear-gradient(90deg,#63b396,#c4e5da)}
+.read .keyAction{position:absolute;z-index:2;right:18px;bottom:14px;font-size:14px;padding:7px 12px;color:#fff1cd;background:#041612df;box-shadow:inset 0 0 0 1px #cca96980;border-radius:100px;backdrop-filter:blur(6px)}
+.read .keyAction:hover{background:#1b4338}
+.keyAction svg{width:15px}
+.keyArt[data-shot=hammer],.keyArt[data-shot=captain]{--artwidth:100%;--position:76% 45%}
+.keyArt[data-shot=hammer]:before,.keyArt[data-shot=captain]:before{background:linear-gradient(90deg,#020e0fcc,#030d10b0 33%,transparent 70%),linear-gradient(0deg,#02111196,transparent 28%)}
+.keyArt[data-shot=thor]{--position:50% 22%}
+.keyArt[data-shot=doom]{--position:50% 30%}
+.keyArt[data-shot=loki],.keyArt[data-shot=reed],.keyArt[data-shot=yelena]{--position:50% 27%}
+.keyArt[data-shot=namor],.keyArt[data-shot=shang]{--position:50% 30%}
+.keyArt[data-shot=wilson] img,.keyArt[data-shot=magneto] img{filter:brightness(1.18)}
+.keyArt[data-shot=mjolnir]{--position:50% 19%}
+.keyArt[data-shot=team],.keyArt[data-shot=alliance]{--artwidth:84%}
+.keyArt[data-shot=thunder]{min-height:120px;background:#061112}
+.keyArt[data-shot=thunder] .label{color:#ffecbf}
+.keyTitle .score{line-height:1.1;margin:8px 0}
+body:is([data-page=errors],[data-page=history],[data-page=result],[data-page=verify]) .wide{width:min(940px,100%);padding:0 0 32px;border:0;box-shadow:none;background:transparent;border-radius:0}
+.wide .keyArt{min-height:clamp(200px,28vh,290px);margin:0 0 26px}
+.wide>.keyArt~:not(.item){margin-left:2%;margin-right:2%}
+.wide>.item{padding:19px 2%}
+.wide .item:first-of-type{border-top:none}
+body:is([data-page=errors],[data-page=history],[data-page=result]) #space{visibility:hidden}
+body[data-page=errors]{background:radial-gradient(ellipse at 70% 15%,#1e413a,transparent 56%),#020b0e}
+body[data-page=history]{background:radial-gradient(ellipse at 68% 20%,#0d3442,transparent 63%),#020b0e}
+body[data-page=result]{background:radial-gradient(ellipse at 65% 0,#4d3a201c,transparent 66%),#050d0c}
+body[data-page=history]:before,body[data-page=errors]:before{display:none}
+body[data-page=study] main{padding-top:28px}
+.read .steps{margin:0 0 15px;gap:12px}
+.read .steps button{position:relative;padding:10px 0 3px;text-align:left;font-size:14px;letter-spacing:1px;border-top:1px solid #547d6b}
+.read .steps button:before{position:absolute;content:"";width:6px;height:6px;top:-4px;left:3px;transform:rotate(45deg);border:1px solid #647669;background:#0b1816}
+.read .steps button.on:before{background:#91f9d5;border-color:#a0ffe4;box-shadow:0 0 12px #87ffe7}
+.read .steps .on{border-color:#84ebcc}
+.paperNote{display:flex;gap:23px;align-items:center;min-height:118px}
+.crest{width:89px;flex:none;color:#d8c391}
+.sigil{display:block;width:100%;filter:drop-shadow(0 0 9px #a5f2c74f)}
+.sigil .gears{transform-origin:center;animation:clockwise 48s linear infinite}
+.crest>svg:hover{filter:drop-shadow(0 0 9px #71eec4a6);color:#9dedcf}
+.flash,.partQuiz,.panel:not(.wide),.experiment,.pad,body[data-zone="3"] .hud{
+ border-radius:var(--curve);border-color:#a6e3cf38;background:var(--glass);box-shadow:var(--rim)
+}
+.panel:not(.wide),.pad{backdrop-filter:blur(14px)}
+.book input.term,.book select,.writing textarea,.partQuiz .answer,.pilot button{border-radius:16px}
+.quizTabs button,.partQuiz .answer b,.switches button{border-radius:100px}
+.partQuiz .answer,.exam .answer{box-shadow:inset 0 1px #d5ffed0d}
+body[data-page=home] .choose{border-radius:36px}
+body[data-page=home] .choose .castStep{height:40px;border-radius:50%;background:linear-gradient(#ffffff17,#ffffff03);border-color:#ffe4ab42}
+/* Odd counts keep the selected portrait centered between whole cards. */
+.cast{container-type:inline-size}
+body[data-page=home] .choose .cast button{
+ flex-basis:calc((100% - 12px)/3);border-radius:27px;backdrop-filter:none;overflow-wrap:anywhere
+}
+@container (min-width:460px){
+ body[data-page=home] .choose .cast button{flex-basis:calc((100% - 24px)/5)}
+}
+@container (max-width:235px){
+ body[data-page=home] .choose .cast button{font-size:11px;padding-inline:1px}
+}
+body[data-page=home] .choose .cast button:hover{background-color:#b3ffea10}
+body[data-page=home] .choose .cast .picked{
+ background:radial-gradient(ellipse at top,#ffde8b44,transparent 75%),#efb8560e;
+ box-shadow:inset 0 1px 2px #fff0be61,inset 0 -8px 24px #ffcf6814
+}
+.cast img{transition:transform .25s}
+.cast button:hover img{transform:scale(1.08)}
+.cast .picked img{filter:drop-shadow(0 0 7px #f6c67450)}
+.flash h3{font-weight:600;font-size:clamp(18px,1.45vw,22px)}
+.directory button{border-radius:15px}
+.directory .reading{background:linear-gradient(95deg,#204138,#112823);border-color:#416d5b;border-left:2px solid var(--gold)}
+.directory .reading span{color:var(--gold)}
+.book input.term{background:#061612;border-color:#91b79c54}
+#recall p,.writing [role=status]:not(:empty){animation:ink .33s ease both}
+.jumpcut{position:fixed;pointer-events:none;inset:0;z-index:8;display:grid;place-items:center;opacity:0;perspective:560px;background:radial-gradient(ellipse at center,#152e29eb,transparent 80%),linear-gradient(145deg,#03121222,#041111ef,#03121222)}
+.jumpcut svg.sigil{width:min(155px,31vw);color:var(--spark)}
+.jumpcut[data-effect=errors]{background:linear-gradient(114deg,transparent 15%,#02120ee3 44%,#1e655fdb 50%,#02120ee3 57%,transparent 85%)}
+.jumpcut[data-effect=history]{background:radial-gradient(ellipse,#194263,#011421c4,transparent 80%)}
+.jumpcut[data-effect=write]{background:linear-gradient(35deg,transparent,#1e261fff,#75583cbf,#162922f0,transparent)}
+.jumpcut .gears{animation:none}
+.embers{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent 26%,#000 60%)}
+.embers i{position:absolute;width:2px;height:2px;background:var(--spark);border-radius:50%;box-shadow:0 0 5px 1px var(--spark);animation:floatUp 6s linear infinite;opacity:0}
+[data-shot=hammer] .embers:before,[data-shot=thor] .embers:before,[data-shot=thunder] .embers:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 24%,#9eeaff69,transparent 55%);animation:charged 7.8s infinite}
+[data-shot=captain] .embers:before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 55%,#fff4 62%,transparent 65%);animation:polished 7s ease infinite}
+[data-shot=doom] .embers i,[data-shot=loki] .embers i{animation-name:swirl}
+[data-shot=scientist] .embers i,[data-shot=team] .embers i,[data-shot=wakanda] .embers i{animation-name:starfield}
+@keyframes charged{0%,52%,55%,60%,100%{opacity:0}53%{opacity:.72}57%{opacity:.39}}
+@keyframes polished{0%,50%{transform:translateX(-70%);opacity:0}60%{opacity:1}88%,100%{transform:translateX(60%);opacity:0}}
+@keyframes starfield{0%,100%{opacity:.03}50%{opacity:.75;transform:scale(1.55)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(0,54px)}30%{opacity:.58}70%{opacity:.38}100%{opacity:0;transform:translate(24px,-63px)}}
+@keyframes swirl{0%{opacity:0;transform:translate(-60px,-20px)}40%{opacity:.68}100%{opacity:0;transform:translate(50px,15px)}}
+@keyframes clockwise{to{transform:rotate(1turn)}}
+@keyframes ink{from{opacity:.12;transform:translateY(4px)}}
+@media(max-width:1100px){
+ nav{gap:16px}.brand{font-size:19px}
+ .keyTitle h2,.read .keyTitle h2{font-size:clamp(24px,3vw,34px)}
+ .keyArt{min-height:168px}
+ .crest{width:72px}
+ .intro .subtitle{letter-spacing:.32em}
+}
+@media(min-width:761px) and (max-width:930px){nav .insignia{display:none}.intro h1{font-size:6.85vw}.brand{letter-spacing:.06em}}
+@media(max-width:820px){
+ body[data-page=study] main{padding-top:17px}
+ .keyArt,.wide .keyArt{min-height:165px;margin-bottom:17px;padding:17px}
+ .keyTitle{max-width:65%}
+ .paperNote{min-height:0;gap:15px}
+ .crest{width:66px}
+ .read .keyAction{font-size:13px;right:9px;bottom:10px}
+ .keyTitle .issue{font-size:11px;letter-spacing:1.1px}
+ .keyTitle .issue:before{display:none}
+ .brand{font-size:18px}
+ .wide .keyArt{min-height:196px}
+}
+@media(max-width:760px){
+ nav{gap:7px}nav .insignia{height:16px;width:16px}nav button{gap:5px}
+ .intro h1{font-size:13.2vw;margin:13px auto 5px}
+ .intro .subtitle{font-size:15px;letter-spacing:.38em}
+ .keyArt{--artwidth:71%;padding-bottom:45px}
+ .keyArt>img{object-position:50% 40%}
+ .keyArt[data-shot=captain]>img,.keyArt[data-shot=hammer]>img{object-position:63% 50%}
+ .keyArt:before{background:linear-gradient(90deg,#061411 0%,#061411 29%,#061411c9 44%,transparent 75%),linear-gradient(0deg,#02100ee3,transparent 52%)}
+ .keyTitle h2,.read .keyTitle h2{font-size:clamp(21px,5.7vw,31px);margin:10px 0 0}
+ .keyTitle{max-width:72%}
+ .keyArt[data-shot=thunder],.wide .keyArt{padding-bottom:15px}
+ .read .steps{margin-bottom:9px}
+ .paperNote{display:block}.paperNote .crest{float:right;margin:0 0 8px 10px}
+ .paperNote h3{font-size:20px}
+ .read .primary,.read .line,.intro .primary,.intro .line{padding:12px 16px;font-size:15px}
+ .read .flash .tag{font-size:10px}
+ .wide .keyArt{min-height:175px}
+}
+@media(max-width:430px){nav .insignia{display:none}.brand{letter-spacing:.075em}.keyTitle h2,.read .keyTitle h2{overflow-wrap:anywhere}}
+.quiet :is(.embers,.sigil .gears,.embers i,.embers:before){animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}.embers,.jumpcut{display:none}.sigil .gears,#recall p,.writing [role=status]:not(:empty){animation:none}}
+/* Georgia's old-style zero reads as the letter o beside capitals */
+.keyTitle h2,.read .keyTitle h2{font-family:Meridian,Cambria,'Times New Roman',serif;font-variant-numeric:lining-nums}
+.score{font-family:Cambria,'Times New Roman',serif;font-variant-numeric:lining-nums}
+
+/* Lecture excerpts under the short note */
+.lectureText{margin:6px 0 34px;padding-top:20px;border-top:1px solid #c6ac7140}
+.lectureText h4{margin:0 0 16px;color:var(--gold);font-size:14px;font-weight:600}
+.lectureText p{margin:0 0 20px;font-size:18px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere;color:#e3ece8}
+.lectureText small{display:block;margin-top:5px;font-size:13px;line-height:1.4;color:#a9bfb7}
+@media(max-width:820px){.lectureText{margin-bottom:26px}.lectureText p{font-size:17px;line-height:1.62;margin-bottom:17px}}
+.examPlanner .plannerGrid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.examPlanner .plannerCard {padding:clamp(16px,2.5vw,32px);border:1px solid var(--line);border-radius:var(--curve);background:var(--glass);box-shadow:var(--rim);min-width:0}
+.examPlanner h3 {margin:0 0 16px;font:400 clamp(21px,2vw,30px) Meridian,Georgia,serif;color:var(--gold)}
+.examPlanner summary {cursor:pointer;color:var(--gold);padding:8px 0}
+.examPlanner form,.examPlanner label {display:grid;gap:6px}
+.examPlanner form {gap:12px;margin-top:12px}
+.examPlanner .plannerFields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.examPlanner input,.examPlanner textarea {box-sizing:border-box;min-width:0;width:100%;color:inherit;background:#061612;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;color-scheme:dark}
+.examPlanner textarea {resize:vertical}
+.examPlanner small,.examPlanner .planStatus {color:var(--steel);display:block}
+.examPlanner .plannerReminder {border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.examPlanner .primary {justify-self:start}
+.examPlanner .planText {white-space:pre-line;line-height:1.6;margin-bottom:16px}
+.examPlanner .examList section {display:grid;grid-template-columns:1fr auto;gap:4px 10px;border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+.examPlanner .examList small {grid-column:1/-1}
+.examPlanner .planStatus:empty {display:none}
+@media(max-width:760px){.examPlanner .plannerGrid{grid-template-columns:1fr}header nav button .insignia{display:none}}
+@media(max-width:420px){.examPlanner .plannerFields{grid-template-columns:1fr}}
+/* Meridian has capitals only; mixed-case headings keep to one complete face. */
+.intro h2.ending{font-family:'Palatino Linotype','Book Antiqua',Cambria,'Noto Serif',serif}

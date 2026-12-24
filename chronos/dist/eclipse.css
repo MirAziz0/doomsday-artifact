@@ -1,0 +1,127 @@
+﻿/* A fixed sky for the reading, review and results screens. Keep the 3D stage clear. */
+.eclipseSky{
+ display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 96% 46%,#a8493066,transparent 43%),
+ radial-gradient(ellipse at 68% 23%,#55347788,transparent 51%),
+ radial-gradient(ellipse at 6% 88%,#17559380,transparent 48%),
+ linear-gradient(145deg,#060914,#11152b 47%,#090917)
+}
+body:is([data-page=study],[data-page=history],[data-page=errors],[data-page=result],[data-page=verify],.quiet,.flat) .eclipseSky{display:block}
+body:is([data-page=history],[data-page=errors],[data-page=result],[data-page=verify],.quiet,.flat):after{background:linear-gradient(90deg,#05091b80,transparent)}
+body[data-page=verify] #space{visibility:hidden}
+.eclipseSky svg{mix-blend-mode:screen}
+.umbra,.meridianDial{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.umbra{
+ top:45%;left:94%;width:clamp(215px,22vw,455px);
+ background:radial-gradient(circle at 62% 63%,#090b1c 42%,#20182e 66%,#ad5944 74%,#ffd499 77%);
+ box-shadow:-2px -2px 2px #fff6c5,-5px -5px 12px #ffac55,-12px -10px 42px #ff7330ba,-22px -8px 110px #f25e3480,0 0 0 1px #e98569
+}
+.umbra:before,.umbra:after,.meridianDial:before,.meridianDial:after{content:"";position:absolute;border-radius:50%}
+.umbra:before{inset:-10%;border:1px solid #ffcb8540;box-shadow:0 0 0 6px #ffa3450a,0 0 0 7px #ffcc951f}
+.umbra:after{width:88%;height:14%;top:31%;left:-43%;background:radial-gradient(ellipse,#fff8d6, #ffa44777 9%,transparent 66%);transform:rotate(-12deg)}
+.meridianDial{
+ width:max(66vw,820px);left:-9%;top:87%;border:1px solid #ffdaa94d;
+ box-shadow:0 0 0 7px #91bdfa0d,0 0 0 8px #9fd3ff26;
+ outline:1px solid #adceff30;outline-offset:72px
+}
+.meridianDial:before{inset:1%;background:repeating-conic-gradient(#ffe0a763 0 .1deg,transparent .1deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 97.2%)}
+.meridianDial:after{inset:5%;border:1px solid #ffd4993d;background:repeating-conic-gradient(#9ad8ff40 0 .4deg,transparent .4deg 15deg);mask:radial-gradient(closest-side,transparent 93%,black 93.1%)}
+body[data-page=home]:not(.quiet,.flat):after{
+ background:radial-gradient(ellipse at 97% 16%,#e17a411f,transparent 38%),linear-gradient(90deg,#050816fc,#0c1024ef 23%,#15112a96 43%,transparent 65%),linear-gradient(#060717be,transparent 22%,transparent 76%,#070918ec)
+}
+body[data-page=study]{--glass:linear-gradient(145deg,#29324cf5,#12172af7);--line:#b1bfee38}
+body[data-page=study] header{border-color:var(--line)}
+.book{
+ padding:16px 12px;background:linear-gradient(155deg,#131c33ef,#0b1124e8);
+ border:1px solid #b7cbff36;border-radius:22px;box-shadow:0 12px 44px #0305144a;
+ scrollbar-color:#566480 transparent
+}
+.book :is(input.term,select){background:#090f20;border-color:#adbfef48}
+.book .directory button{color:#d4dbee;line-height:1.38}
+.book .directory button span{color:#9aaed2}
+.book .directory button:hover{background:#35446688}
+.book .directory .reading{background:linear-gradient(115deg,#6a493a99,#392f3f);color:#ffe2aa;border-color:#e9bb7d69;border-left:2px solid #ffce8c}
+.book .directory .reading span{color:#ffce8c}
+.read .steps button{border-top-color:#abbbe36b;color:#e3e7fa;text-shadow:0 1px 4px #020310}
+.read .steps button:last-child{background:radial-gradient(ellipse at 14% 50%,#0b1025c9,transparent 72%);border-radius:0 0 16px 8px}
+.read .steps .on{border-color:#ffe1a6;color:#ffe1a6}
+.read .steps button.on:before{background:#ffe1a6;border-color:#ffe8ba;box-shadow:0 0 12px #ffc054}
+.read .paperNote{padding-right:21%;text-shadow:0 2px 6px #020310}
+.read .paperNote p{color:#ebedfc}
+.lessonBody{gap:clamp(18px,1.7vw,32px)}
+.lessonBody .lectureText{
+ position:relative;padding:clamp(22px,2vw,38px);
+ background:radial-gradient(ellipse 620px 300px at 0 0,#293752,transparent),#141d32;
+ border:1px solid #c5d6ff45;border-top-color:#ffe0a99c;border-radius:var(--curve);
+ box-shadow:inset 0 1px #fff1,0 20px 60px #03051370
+}
+.lectureText h4{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.025em;color:#ffdc9f;margin-bottom:20px}
+.lectureText h4:before{content:"";height:18px;width:15px;border:1.5px solid;border-radius:3px;background:linear-gradient(currentColor,currentColor) 3px 5px/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 3px 9px/7px 1px no-repeat}
+.lectureText h4:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffd49655,transparent)}
+.lectureText p{color:#e8edfa}
+.lectureText small{color:#b7c4df}
+.lectureText .proof{background:#35405b;box-shadow:0 0 0 10px #35405b,-3px 0 0 10px var(--gold)}
+.lessonBody :is(.partQuiz,.flash){
+ background:linear-gradient(145deg,#362539,#1b192c 75%);
+ border-color:#f5bc8763;box-shadow:inset 0 1px #ffdfb62b,0 16px 54px #03041480
+}
+.partQuiz .answer:not(.yes,.no){border-color:#dcc7ed42;background:#e9dcff08}
+.partQuiz .answer:enabled:hover{background:#ffe7c118;border-color:var(--gold);color:var(--gold)}
+.partQuiz .answer b{color:#ffe2ad;background:#ffe2ad14}
+@media(max-width:1180px){
+ .read .paperNote{padding-right:0}
+ .umbra{left:96%;top:32%;opacity:.32}
+}
+@media(max-width:820px){
+ .book{padding:12px 14px;border-radius:18px}
+ .read .paperNote{padding:5px 0 14px}
+ .lessonBody .lectureText{padding:19px 17px}
+ .lectureText h4{margin-bottom:14px}
+ .meridianDial{left:-72%}
+}
+@media(max-width:760px){
+ body[data-page=home]:not(.quiet,.flat):after{background:linear-gradient(#050919dd,transparent 20%,transparent 38%,#0d1025ea 62%,#070919 86%)}
+}
+
+/* Keep the title gradient above the silent footage and the still as fallback. */
+.keyArt>video{
+ position:absolute;inset:0 0 0 auto;width:var(--artwidth);height:100%;z-index:-4;
+ object-fit:cover;object-position:var(--video-position,var(--position));pointer-events:none
+}
+.keyArt[data-shot=thor]{--video-position:50% 34%}
+.keyArt[data-shot=captain]{--video-position:50% 26%}
+.keyArt[data-shot=captain]>video{width:70%}
+.keyArt[data-shot=captain]:has(video):before{
+ background:linear-gradient(90deg,#051118 29.9%,#061320cc 40%,transparent 66%),linear-gradient(0deg,#02071588,transparent 35%)
+}
+.keyArt[data-shot=wilson]{--video-position:50% 22%}
+.keyArt[data-shot=wakanda]{--video-position:50% 28%}
+.keyArt[data-shot=magneto]{--video-position:50% 30%}
+.keyArt:is([data-shot=magneto],[data-shot=yelena],[data-shot=scientist])>video{
+ width:63%;mask-image:linear-gradient(90deg,transparent,#000 24%);filter:brightness(1.16)
+}
+.keyArt[data-shot=scientist]{--video-position:50% 33%}
+.keyArt .clipControl{
+ position:absolute;top:12px;right:14px;z-index:2;display:grid;place-items:center;
+ width:36px;height:36px;border-radius:50%;color:#ffe8bb;background:#070f20bf;
+ border:1px solid #f2d09480;backdrop-filter:blur(6px)
+}
+.clipControl svg{width:17px;height:17px}
+.keyArt .clipControl:hover{background:#1a2843;color:white}
+@media(max-width:760px){
+ .keyArt>video{width:86%;object-position:39% 40%}
+ .keyArt:is([data-shot=magneto],[data-shot=yelena],[data-shot=scientist],[data-shot=captain])>video{object-position:12% 40%}
+ .keyArt[data-shot=wilson]>video{object-position:10% 40%}
+ .keyArt[data-shot=thor]:before{background:linear-gradient(90deg,#050f1df7,#091326a6 44%,transparent 80%),linear-gradient(0deg,#050c1ac9,transparent 45%)}
+ .keyArt .clipControl{right:9px;top:9px}
+}
+.landscape{position:absolute;top:3px;right:0;padding:8px 16px;font-size:14px;letter-spacing:.02em;color:#ffe4b4;background:#101329db;border:1px solid #ffdc925e;box-shadow:inset 0 1px #fff2;border-radius:26px;backdrop-filter:blur(10px)}
+.landscape:hover{border-color:var(--gold)}
+@media(max-width:760px){.landscape{font-size:12px;padding:6px 10px}}
+.gfx{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:6px 8px 6px 14px;font-size:13px;color:#ffe4b4;background:#101329db;border:1px solid #ffdc925e;border-radius:26px;backdrop-filter:blur(10px)}
+.gfx select{width:auto;margin:0;padding:3px 6px;font:inherit;color:#fff;background:#101329;border:0;border-radius:14px;cursor:pointer}
+.gfx:focus-within,.gfx:hover{border-color:var(--gold)}
+.landscape~.gfx{position:absolute;top:52px;right:0}
+.eaPick .gfx,.eaPause .gfx{margin:12px 0}
+@media(max-width:760px){.landscape~.gfx{top:42px;font-size:12px;padding:3px 5px 3px 10px}}

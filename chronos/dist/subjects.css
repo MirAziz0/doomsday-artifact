@@ -1,0 +1,18 @@
+.subjectGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);align-items:start}
+body[data-page=subjects] .wide{width:min(1120px,100%)}
+.subjectList{display:grid;gap:14px}
+.subjectCard,.addSubject{padding:clamp(16px,1.8vw,26px);border:1px solid var(--line);border-radius:var(--curve);background:var(--glass);min-width:0;overflow-wrap:anywhere}
+.subjectCard.on{border-color:#e6c487a6}
+.subjectCard h3,.addSubject h3{margin:0;font:400 clamp(20px,1.7vw,26px) Meridian,Georgia,serif;color:var(--gold)}
+.subjectCard p{margin:8px 0;max-width:none}.subjectCard .problem{color:#ffb3a8}
+.subjectCard .row:last-child{margin-top:14px}.subjectCard .progress{margin:12px 0}
+.addSubject,.addSubject label{display:grid;gap:7px}.addSubject{gap:15px}
+.addSubject :is(input:not([type=radio]),textarea,select){box-sizing:border-box;width:100%;min-width:0;color:inherit;background:#061612;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;color-scheme:dark}
+.addSubject textarea{resize:vertical}
+.addSubject fieldset{display:flex;flex-wrap:wrap;gap:8px 20px;border:0;padding:0;margin:0}.addSubject legend{padding:0 0 7px}
+.addSubject fieldset label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.addSubject input[type=radio]{accent-color:var(--gold);width:18px;height:18px}
+.addSubject .primary{justify-self:start}.addSubject .primary:disabled{opacity:.5}
+.subjectStatus{margin:0;color:var(--gold)}.subjectStatus:empty{display:none}
+.subjectPick{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0 0 22px;padding:9px 18px;border:1px solid #e6c48766;border-radius:100px;background:#0a1c19c9;text-align:left}
+.subjectPick b{color:var(--gold);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.subjectPick small{flex:none}
+@media(max-width:860px){.subjectGrid{grid-template-columns:minmax(0,1fr)}}
