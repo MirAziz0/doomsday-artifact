@@ -28,11 +28,11 @@ node chronos/study-server.cjs --open
 
 Oyun `http://127.0.0.1:48561` ünvanında açılır. Terminal pəncərəsi açıq qalmalıdır.
 
-## 3D modellər (istəyə bağlı)
+## 3D modellər
 
-Şəkillərdəki personaj və ərazi modelləri bu repoda yoxdur, çünki onlar başqa müəlliflərindir. Modelsiz də oyun tam işləyir: daxili fiqurlar və «Tutulma» arenası açılır.
+Personaj və ərazi modellərinin 26-sı `modeller/` qovluğundadır, müəllifləri və lisenziyaları [CREDITS.md](CREDITS.md) faylındadır.
 
-Şəkillərdəki görünüş üçün kök qovluqda `modeller` adlı qovluq yarat, [CREDITS.md](CREDITS.md) siyahısındakı modelləri Sketchfab-dan GLB formatında endir və fayl adlarını cədvəldəki kimi saxla. Sonra serveri yenidən başlat.
+Altı modelin (Beast, Nightcrawler, Red Guardian, Gambit, Cyclops və dağılmış şəhər) lisenziyası faylı paylaşmağa icazə vermir. Onlarsız da oyun işləyir: bu personajlar siyahıda görünmür, şəhər ərazisi isə sadə variantda qurulur. Tam görünüş üçün onları CREDITS.md-dəki linklərdən GLB formatında endir, göstərilən adla `modeller/` qovluğuna qoy və serveri yenidən başlat.
 
 Kompüter zəifdirsə, ana səhifədə **Qrafika** seçimini **Avtomatik** et.
 

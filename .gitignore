@@ -1,4 +1,10 @@
-modeller/
+# Sketchfab Standard licence: these files may not be redistributed
+modeller/hank_mccoy_-_beast.glb
+modeller/kurt_wagner_-_nightcrawler.glb
+modeller/red_guardian.glb
+modeller/remy_le_beau_-_gambit.glb
+modeller/ruined_city_free_5.glb
+modeller/scott_summers_-_cyclops.glb
 menbeler/
 node_modules/
 .env*
